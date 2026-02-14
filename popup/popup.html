@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stream Ad Muter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9L6 15L10 15L15 19V5L10 9L6 9Z" fill="currentColor" opacity="0.9"/>
+            <path d="M18 9.5L21 12.5M21 9.5L18 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1>Stream Ad Muter</h1>
+        </div>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainView">
+      <!-- Site Not Enabled Warning -->
+      <div id="siteNotEnabled" class="card card-warning hidden">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <div class="card-content">
+          <p><strong id="currentSiteName">This site</strong> is not enabled for ad muting.</p>
+          <button id="enableSiteBtn" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            Enable for this site
+          </button>
+        </div>
+      </div>
+
+      <!-- Current Site Display -->
+      <div id="siteInfo" class="site-pill hidden">
+        <span class="site-pill-dot"></span>
+        <span id="currentDomain" class="site-pill-domain">-</span>
+      </div>
+
+      <!-- Status Display -->
+      <div id="statusSection" class="card card-status hidden">
+        <div class="status-row">
+          <div class="status-indicator">
+            <div id="statusDot" class="status-dot"></div>
+            <span id="statusText">Loading...</span>
+          </div>
+          <div id="similarityDisplay" class="similarity-badge hidden">
+            <span id="similarityValue">0</span>%
+          </div>
+        </div>
+      </div>
+
+      <!-- Enable Toggle -->
+      <div id="toggleSection" class="card hidden">
+        <label class="toggle-row">
+          <div class="toggle-label">
+            <span class="toggle-title">Ad Muting</span>
+            <span class="toggle-subtitle">Auto-mute when ads detected</span>
+          </div>
+          <div class="toggle">
+            <input type="checkbox" id="enableToggle">
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+          </div>
+        </label>
+      </div>
+
+      <!-- Region Controls -->
+      <div id="regionSection" class="card hidden">
+        <div class="card-header">
+          <h3>Monitoring Region</h3>
+        </div>
+        <div id="regionPreview" class="preview-box">
+          <span class="preview-empty">No region selected</span>
+        </div>
+        <div class="btn-group">
+          <button id="selectRegionBtn" class="btn btn-primary">Select Region</button>
+          <button id="showRegionBtn" class="btn btn-ghost" disabled>Show</button>
+          <button id="clearRegionBtn" class="btn btn-ghost btn-danger" disabled>Clear</button>
+        </div>
+      </div>
+
+      <!-- Baseline Controls -->
+      <div id="baselineSection" class="card hidden">
+        <div class="card-header">
+          <h3>Reference Frame</h3>
+        </div>
+        <div id="baselinePreview" class="preview-box">
+          <span class="preview-empty">No baseline captured</span>
+        </div>
+        <button id="setBaselineBtn" class="btn btn-secondary btn-full">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          Capture New Baseline
+        </button>
+      </div>
+    </main>
+
+    <!-- Settings View -->
+    <div id="settingsView" class="settings-panel hidden">
+      <div class="settings-header">
+        <button id="backBtn" class="icon-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <h2>Settings</h2>
+      </div>
+
+      <div class="settings-content">
+        <!-- Enabled Sites -->
+        <section class="settings-section">
+          <h3 class="settings-section-title">Enabled Sites</h3>
+          <div id="enabledSitesList" class="sites-list">
+            <!-- Dynamically populated -->
+          </div>
+          <div class="add-site-row">
+            <input type="text" id="newSiteInput" placeholder="example.com" class="input">
+            <button id="addSiteBtn" class="btn btn-primary btn-sm">Add</button>
+          </div>
+        </section>
+
+        <div class="settings-divider"></div>
+
+        <!-- Capture Interval -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="captureInterval">Capture Interval</label>
+            <span class="setting-hint">Check frequency for ads</span>
+          </div>
+          <div class="setting-control">
+            <input type="range" id="captureInterval" min="100" max="2000" step="100">
+            <span id="captureIntervalValue" class="setting-value">500ms</span>
+          </div>
+        </div>
+
+        <!-- Similarity Threshold -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="similarityThreshold">Match Threshold</label>
+            <span class="setting-hint">Higher = stricter matching</span>
+          </div>
+          <div class="setting-control">
+            <input type="range" id="similarityThreshold" min="50" max="99" step="1">
+            <span id="similarityThresholdValue" class="setting-value">70%</span>
+          </div>
+        </div>
+
+        <!-- Mute Delay -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="muteDelay">Mute Delay</label>
+            <span class="setting-hint">Wait before muting</span>
+          </div>
+          <div class="setting-control">
+            <input type="range" id="muteDelay" min="0" max="5000" step="500">
+            <span id="muteDelayValue" class="setting-value">1s</span>
+          </div>
+        </div>
+
+        <!-- Override Duration -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="overrideDuration">Override Duration</label>
+            <span class="setting-hint">Pause after manual unmute</span>
+          </div>
+          <div class="setting-control">
+            <input type="range" id="overrideDuration" min="10000" max="120000" step="10000">
+            <span id="overrideDurationValue" class="setting-value">30s</span>
+          </div>
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <!-- Toggles -->
+        <div class="setting-row setting-toggle">
+          <div class="setting-info">
+            <label>Badge Indicator</label>
+          </div>
+          <div class="toggle toggle-sm">
+            <input type="checkbox" id="showBadge" checked>
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="version">v1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

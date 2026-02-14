@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Background with rounded corners - solid indigo -->
+  <rect width="128" height="128" rx="28" fill="#5b21b6"/>
+
+  <!-- Lighter overlay for depth -->
+  <rect width="128" height="64" rx="28" fill="#7c3aed" opacity="0.5"/>
+
+  <!-- Speaker body - clean design -->
+  <path d="M32 52 L48 52 L68 34 L68 94 L48 76 L32 76 Z" fill="white"/>
+
+  <!-- Sound waves -->
+  <path d="M78 44 Q92 64 78 84" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M88 36 Q108 64 88 92" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- Mute slash - red diagonal line with highlight -->
+  <line x1="20" y1="108" x2="108" y2="20" stroke="#dc2626" stroke-width="12" stroke-linecap="round"/>
+  <line x1="20" y1="108" x2="108" y2="20" stroke="#f87171" stroke-width="5" stroke-linecap="round"/>
+</svg>

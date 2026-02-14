@@ -1,0 +1,17 @@
+# Build output
+dist/
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Debug/dev files
+bug-images/
