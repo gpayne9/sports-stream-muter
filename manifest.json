@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Stream Ad Muter",
   "version": "1.0.0",
-  "description": "Automatically mutes streaming tabs during advertisements. Works on ESPN, Hulu, YouTube TV, Peacock, Paramount+, and any site you enable.",
+  "description": "Automatically mutes streaming tabs during ads. Works on ESPN, Hulu, YouTube TV, Peacock, Paramount+, and more.",
   "permissions": [
     "tabs",
     "activeTab",
